@@ -1,0 +1,20 @@
+LEKCJA({id:"m1-l3",title:"Zagrożenie, podatność i ryzyko",minutes:35,
+lead:"Te trzy słowa bywają używane zamiennie, a znaczą co innego. Od nich zależy, co naprawisz najpierw.",
+body:`<h2>Definicje</h2><p><b>Zagrożenie (threat)</b>: coś, co może wyrządzić szkodę, np. złodziej, malware, pożar. <b>Podatność (vulnerability)</b>: słabość, którą zagrożenie może wykorzystać, np. niezałatany program. <b>Ryzyko (risk)</b>: ocena, jak prawdopodobna jest szkoda i jak bardzo zaboli.</p>
+<p><b>Exploit</b> to sposób lub kod wykorzystujący podatność. <b>CVE</b> to publiczny numer konkretnej podatności, np. CVE-2021-44228 (Log4Shell).</p>
+<h2>Prosta macierz ryzyka</h2><p>Oceń prawdopodobieństwo (1–3) i skutek (1–3), potem pomnóż.</p><div class="scroll"><table><tr><th>Sytuacja</th><th>P</th><th>S</th><th>Wynik</th></tr><tr><td>Brak MFA na poczcie</td><td>3</td><td>3</td><td><b>9</b></td></tr><tr><td>Brak kopii zdjęć</td><td>2</td><td>3</td><td><b>6</b></td></tr><tr><td>Stary, odłączony od sieci komputer</td><td>1</td><td>1</td><td><b>1</b></td></tr></table></div>
+<p>To uproszczenie, ale dobrze uczy ustalać kolejność.</p>
+<h2>Co zrobić z ryzykiem?</h2><ul><li><b>Ograniczyć</b>: załatać, włączyć MFA.</li><li><b>Przenieść</b>: np. ubezpieczenie.</li><li><b>Unikać</b>: wyłączyć niepotrzebną usługę.</li><li><b>Zaakceptować</b>: świadomie, gdy koszt ochrony przewyższa szkodę.</li></ul>`,
+diagram:`<div class="diagram"><div class="node"><b>Zagrożenie</b><small>włamywacz</small></div><span class="arrow">+</span><div class="node"><b>Podatność</b><small>otwarte okno</small></div><span class="arrow">→</span><div class="node"><b>Ryzyko</b><small>szansa i koszt kradzieży</small></div></div>`,
+example:`<h3>Log4Shell, 2021</h3><p>W popularnej bibliotece Javy Log4j znaleziono błąd pozwalający zdalnie uruchamiać kod. Podatność była w tysiącach produktów, więc pierwszym zadaniem wielu zespołów było ustalić, <b>gdzie w ogóle</b> ta biblioteka działa. Bez listy zasobów nie da się ocenić ryzyka.</p>`,
+mistakes:["„Mamy podatność, więc nas zaatakowano”. Podatność to dopiero możliwość.","Naprawianie wszystkiego w przypadkowej kolejności.","Ocenianie tylko punktacji błędu bez sprawdzenia, czy system jest wystawiony do internetu i co przechowuje."],
+quiz:[
+{q:"Niezaktualizowana wtyczka na stronie to…",o:["zagrożenie","podatność","incydent"],a:1,w:"To słabość. Zagrożeniem jest ktoś lub coś, co ją wykorzysta."},
+{q:"Od czego głównie zależy ryzyko?",o:["Od prawdopodobieństwa i skutku","Od ceny antywirusa","Od liczby pracowników IT"],a:0,w:"Obie wielkości razem."},
+{q:"Czym jest exploit?",o:["Kopią zapasową","Sposobem wykorzystania podatności","Numerem błędu"],a:1,w:"Numer błędu to CVE."},
+{q:"Firma wyłącza nieużywany, dziurawy serwer. To…",o:["akceptacja ryzyka","unikanie ryzyka","przeniesienie ryzyka"],a:1,w:"Usunięto źródło ryzyka."},
+{q:"P=3, S=1 oraz P=2, S=3. Co najpierw?",o:["Pierwsze, bo bardziej prawdopodobne","Drugie, bo wynik 6 jest większy od 3","Kolejność nie ma znaczenia"],a:1,w:"W tej macierzy liczy się iloczyn."}],
+task:{title:"Twoja macierz ryzyka",body:"<p>Wypisz 4 ryzyka związane z Twoim telefonem lub laptopem. Każdemu daj P i S (1–3), policz wynik i napisz, co zrobisz z największym.</p>",check:{n:4,per:5,cyfry:true,need:[["najwięk|najwyż|zajm|zrobię|zrobie|zastosuj|włącz|wlacz|ustaw","co zrobisz z największym ryzykiem"]]}},
+sources:[["NIST: threat (ang.)","https://csrc.nist.gov/glossary/term/threat"],["NIST: vulnerability (ang.)","https://csrc.nist.gov/glossary/term/vulnerability"],["NIST: risk (ang.)","https://csrc.nist.gov/glossary/term/risk"]],
+cards:[["Podatność","Słabość, którą można wykorzystać."],["Ryzyko","Prawdopodobieństwo i skutek szkody."],["CVE","Publiczny identyfikator konkretnej podatności."],["Cztery reakcje na ryzyko","Ograniczyć, przenieść, unikać, zaakceptować."]],
+terms:[["Zagrożenie (threat)","To, co może wyrządzić szkodę."],["Podatność (vulnerability)","Słabość możliwa do wykorzystania."],["Ryzyko (risk)","Ocena prawdopodobieństwa i skutku szkody."],["Exploit","Kod lub metoda wykorzystująca podatność."],["CVE","Publiczny numer podatności."]]});
