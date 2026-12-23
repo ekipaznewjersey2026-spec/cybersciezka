@@ -1,0 +1,135 @@
+"use strict";
+// Skróty rozwijane przy pierwszym użyciu w lekcji lub pokoju: [skrót, pełna nazwa angielska, wyjaśnienie po polsku].
+// Polskie opisy są wyjaśnieniami, a nie oficjalnymi tłumaczeniami.
+const SKROTY=[
+["CSIRT","Computer Security Incident Response Team","zespół reagowania na incydenty bezpieczeństwa; w Polsce działają m.in. CSIRT NASK, CSIRT GOV i CSIRT MON"],
+["UODO","Urząd Ochrony Danych Osobowych","polski urząd nadzorujący przestrzeganie RODO"],
+["NASK","Naukowa i Akademicka Sieć Komputerowa","polski instytut badawczy, przy którym działa m.in. CERT Polska"],
+["ENISA","European Union Agency for Cybersecurity","agencja Unii Europejskiej do spraw cyberbezpieczeństwa"],
+["MITRE","MITRE Corporation","organizacja non-profit, autor bazy ATT&CK i listy CWE"],
+["SGID","set group ID","bit uprawnień Linuksa: program działa z prawami grupy właściciela pliku"],
+["CVD","coordinated vulnerability disclosure","skoordynowane ujawnianie luki: najpierw producent, potem publicznie"],
+["IPv4","Internet Protocol version 4","starszy format adresów IP, cztery liczby, np. 192.0.2.1"],
+["IPv6","Internet Protocol version 6","nowszy format adresów IP, znacznie dłuższy niż IPv4"],
+["WWW","World Wide Web","sieć stron internetowych"],
+["ID","identifier","identyfikator, czyli numer lub nazwa jednoznacznie wskazująca obiekt"],
+["L1","level 1","analityk pierwszej linii w SOC: wstępnie ocenia alerty i eskaluje trudniejsze sprawy"],
+["CIA","Confidentiality, Integrity, Availability","poufność, integralność, dostępność: trzy cele ochrony informacji (nie ma związku z agencją)"],
+["MFA","multi-factor authentication","logowanie z co najmniej dwoma składnikami, np. hasło i kod z telefonu"],
+["2FA","two-factor authentication","logowanie dwoma składnikami, np. hasło i kod"],
+["OTP","one-time password","hasło jednorazowe, ważne chwilę lub do jednego użycia"],
+["SSO","single sign-on","jedno logowanie do wielu usług"],
+["IAM","identity and access management","zarządzanie tożsamościami i dostępem"],
+["RBAC","role-based access control","dostęp zależny od roli, np. księgowa widzi inne dane niż administrator"],
+["ACL","access control list","lista, kto może co zrobić z danym zasobem"],
+["IT","information technology","technologie informatyczne: komputery, sieci, oprogramowanie"],
+["OT","operational technology","technologia sterująca maszynami i procesami, np. w fabryce"],
+["VPN","virtual private network","szyfrowany tunel przez internet do innej sieci"],
+["DNS","Domain Name System","system zamieniający nazwy stron na adresy IP, jak książka telefoniczna internetu"],
+["DHCP","Dynamic Host Configuration Protocol","usługa, która automatycznie nadaje urządzeniom adresy w sieci"],
+["IP","Internet Protocol","protokół adresowania; „adres IP” to numer urządzenia w sieci"],
+["TCP","Transmission Control Protocol","protokół przesyłania danych z potwierdzeniem, że dotarły"],
+["UDP","User Datagram Protocol","szybszy protokół przesyłania danych bez potwierdzeń"],
+["HTTP","Hypertext Transfer Protocol","protokół, którym przeglądarka pobiera strony"],
+["HTTPS","HTTP Secure","HTTP z szyfrowaniem, widoczny jako kłódka w przeglądarce"],
+["TLS","Transport Layer Security","technologia szyfrowania połączeń, dawniej SSL"],
+["SSL","Secure Sockets Layer","starszy odpowiednik TLS"],
+["SSH","Secure Shell","bezpieczne, szyfrowane zdalne logowanie do terminala innego komputera"],
+["FTP","File Transfer Protocol","stary protokół przesyłania plików, bez szyfrowania"],
+["SMTP","Simple Mail Transfer Protocol","protokół wysyłania poczty"],
+["RDP","Remote Desktop Protocol","zdalny pulpit Windows"],
+["SMB","Server Message Block","protokół udostępniania plików i drukarek w sieciach Windows"],
+["ARP","Address Resolution Protocol","protokół ustalający, który adres sprzętowy ma dany adres IP w sieci lokalnej"],
+["LAN","local area network","sieć lokalna, np. w domu lub biurze"],
+["WAN","wide area network","sieć rozległa łącząca odległe miejsca, np. internet"],
+["VLAN","virtual LAN","logiczny podział jednej sieci na osobne segmenty"],
+["NAT","Network Address Translation","podmiana adresów, dzięki której wiele urządzeń dzieli jeden adres publiczny"],
+["URL","Uniform Resource Locator","adres strony lub zasobu w internecie"],
+["API","application programming interface","sposób, w jaki programy rozmawiają ze sobą"],
+["OS","operating system","system operacyjny, np. Windows lub Linux"],
+["VM","virtual machine","maszyna wirtualna: komputer symulowany wewnątrz innego"],
+["CLI","command-line interface","praca przez wpisywane polecenia, czyli terminal"],
+["GUI","graphical user interface","interfejs z oknami i przyciskami"],
+["USB","Universal Serial Bus","standardowe złącze do podłączania urządzeń"],
+["SSD","solid-state drive","dysk bez ruchomych części, na pamięci flash"],
+["RAM","random-access memory","pamięć operacyjna, w której komputer trzyma dane podczas pracy"],
+["CPU","central processing unit","procesor"],
+["PIN","personal identification number","krótki kod numeryczny"],
+["SMS","Short Message Service","wiadomość tekstowa"],
+["AES","Advanced Encryption Standard","powszechny algorytm szyfrowania symetrycznego"],
+["RSA","Rivest–Shamir–Adleman","algorytm szyfrowania asymetrycznego (para kluczy), nazwany od autorów"],
+["SHA","Secure Hash Algorithm","rodzina funkcji skrótu, np. SHA-256"],
+["MD5","Message-Digest 5","stara funkcja skrótu, dziś niezalecana do bezpieczeństwa"],
+["PKI","public key infrastructure","system certyfikatów i kluczy, który pozwala ufać kluczom publicznym"],
+["CA","certificate authority","urząd wystawiający certyfikaty"],
+["HMAC","hash-based message authentication code","kod uwierzytelniający oparty na funkcji skrótu i sekretnym kluczu"],
+["SQL","Structured Query Language","język zapytań do baz danych"],
+["XSS","cross-site scripting","wstrzyknięcie cudzego skryptu do strony oglądanej przez innych użytkowników"],
+["CSRF","cross-site request forgery","podstawienie użytkownikowi niechcianego żądania w jego zalogowanej sesji"],
+["RCE","remote code execution","zdalne uruchomienie kodu napastnika na cudzym systemie"],
+["DoS","denial of service","atak mający uniemożliwić korzystanie z usługi"],
+["DDoS","distributed denial of service","atak DoS z wielu urządzeń naraz"],
+["APT","advanced persistent threat","zaawansowany, długotrwały atak, zwykle dobrze zorganizowanej grupy"],
+["IoC","indicator of compromise","ślad wskazujący na włamanie, np. podejrzany adres lub skrót pliku"],
+["TTP","tactics, techniques and procedures","taktyki, techniki i procedury, czyli sposób działania napastnika"],
+["C2","command and control","serwer, przez który napastnik steruje zainfekowanymi urządzeniami"],
+["BEC","business email compromise","oszustwo przez podszycie się pod szefa lub kontrahenta w e-mailu"],
+["SPF","Sender Policy Framework","mechanizm DNS wskazujący, które serwery mogą wysyłać pocztę z domeny"],
+["DKIM","DomainKeys Identified Mail","podpis cyfrowy wiadomości e-mail"],
+["DMARC","Domain-based Message Authentication, Reporting and Conformance","zasady postępowania z pocztą, która nie przechodzi SPF lub DKIM"],
+["SOC","security operations center","zespół i miejsce, gdzie całodobowo monitoruje się bezpieczeństwo"],
+["SIEM","security information and event management","system zbierający i analizujący logi z wielu źródeł"],
+["EDR","endpoint detection and response","program na komputerach wykrywający i blokujący podejrzane działania"],
+["IDS","intrusion detection system","system wykrywający próby włamania"],
+["IPS","intrusion prevention system","system wykrywający i blokujący próby włamania"],
+["WAF","web application firewall","zapora chroniąca aplikacje internetowe"],
+["DLP","data loss prevention","ochrona przed wyciekiem danych"],
+["CVE","Common Vulnerabilities and Exposures","publiczny numer identyfikujący znaną lukę"],
+["CVSS","Common Vulnerability Scoring System","skala 0–10 oceniająca powagę luki"],
+["OWASP","Open Worldwide Application Security Project","organizacja publikująca m.in. listę największych zagrożeń aplikacji webowych"],
+["NIST","National Institute of Standards and Technology","amerykański instytut publikujący standardy i zalecenia"],
+["CERT","Computer Emergency Response Team","zespół reagowania na incydenty; w Polsce m.in. CERT Polska"],
+["RODO","rozporządzenie o ochronie danych osobowych","unijne przepisy o danych osobowych (po angielsku GDPR)"],
+["GDPR","General Data Protection Regulation","angielska nazwa RODO"],
+["GRC","governance, risk and compliance","zarządzanie, ryzyko i zgodność z przepisami"],
+["ISO","International Organization for Standardization","organizacja wydająca normy, np. ISO 27001 o zarządzaniu bezpieczeństwem informacji"],
+["CTF","capture the flag","zawody lub ćwiczenia, w których szuka się ukrytych „flag”"],
+["PoC","proof of concept","dowód, że atak lub pomysł działa, zwykle w małej skali"],
+["AD","Active Directory","usługa Microsoft zarządzająca użytkownikami i komputerami w firmie"],
+["LDAP","Lightweight Directory Access Protocol","protokół odpytywania katalogów użytkowników"],
+["UAC","User Account Control","okno Windows pytające o zgodę na działania administratora"],
+["SUID","set user ID","bit uprawnień Linuksa: program działa z prawami właściciela pliku"],
+["UID","user ID","numer użytkownika w Linuksie"],
+["PID","process ID","numer procesu"],
+["BIOS","Basic Input/Output System","oprogramowanie startujące komputer"],
+["UEFI","Unified Extensible Firmware Interface","nowszy następca BIOS"],
+["ISP","internet service provider","dostawca internetu"],
+["BYOD","bring your own device","praca na prywatnych urządzeniach"],
+["SaaS","software as a service","oprogramowanie dostępne jako usługa w chmurze"],
+["IaaS","infrastructure as a service","wynajem infrastruktury w chmurze"],
+["PaaS","platform as a service","wynajem platformy do uruchamiania aplikacji"],
+["ASCII","American Standard Code for Information Interchange","tablica kodów znaków tekstowych"],
+["CSV","comma-separated values","plik tekstowy z danymi oddzielonymi przecinkami"],
+["HTML","HyperText Markup Language","język opisu stron internetowych"],
+["JSON","JavaScript Object Notation","zapis danych w postaci tekstowej, popularny w API"]
+];
+const SK_MAP=Object.fromEntries(SKROTY.map(x=>[x[0],x]));
+const SK_RE=new RegExp("(^|[^\\p{L}\\d_-])("+SKROTY.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).sort((a,b)=>b.length-a.length).join("|")+")(?![\\p{L}\\d_-])","gu");
+// Rozwija skróty przy pierwszym użyciu w tekście HTML. Stan (które już rozwinięto) przechodzi między wywołaniami.
+function rozwinSkroty(html,stan){
+ stan=stan||{};stan.znalezione??=[];stan.rozwiniete??={};
+ let ukryj=0;
+ return String(html).split(/(<[^>]+>)/).map(cz=>{
+  if(cz[0]==="<"){const m=cz.match(/^<(\/?)(code|pre|summary|dt|h[1-6]|b|a|button|abbr)\b/i);if(m)ukryj+=m[1]?-1:1;if(ukryj<0)ukryj=0;return cz}
+  if(ukryj)return cz;
+  return cz.replace(SK_RE,(w,pre,sk,off,all)=>{
+   const x=SK_MAP[sk];if(!x)return w;
+   if(!stan.znalezione.includes(sk))stan.znalezione.push(sk);
+   const abbr=`${pre}<abbr class="sk" title="${x[1]}: ${x[2]}">${sk}</abbr>`;
+   if(stan.rozwiniete[sk])return abbr;stan.rozwiniete[sk]=1;
+   const po=all.slice(off+w.length,off+w.length+3),przed=all.slice(Math.max(0,off-2),off+pre.length);
+   if(/^\s*\(/.test(po)||/\(\s*$/.test(przed))return abbr;
+   return `${pre}${sk} <span class="skrot">(${x[1]}: ${x[2]})</span>`})}).join("")}
+function listaSkrotow(stan){
+ const l=(stan&&stan.znalezione||[]).map(s=>SK_MAP[s]).filter(Boolean);
+ return l.length?`<details class="skroty"><summary>Skróty użyte w tym pokoju (${l.length})</summary><dl>${l.map(x=>`<dt>${x[0]} <span class="mut small">${x[1]}</span></dt><dd>${x[2]}</dd>`).join("")}</dl></details>`:""}
