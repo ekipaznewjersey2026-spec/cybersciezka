@@ -1,4 +1,5 @@
 cybersciezka-config.php
 *.zip
 .env
+__pycache__/
 vm/obraz.js
