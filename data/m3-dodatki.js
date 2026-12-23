@@ -1,0 +1,2 @@
+SCIAGA("m3","Sprzęt: w skrócie",[["CPU", "wykonuje instrukcje"], ["RAM", "ulotna pamięć robocza"], ["SSD/HDD", "pamięć trwała"], ["UEFI", "start sprzętu"], ["Secure Boot, TPM", "ochrona rozruchu i kluczy"], ["Snapshot", "powrót do stanu maszyny"]]);
+SCIAGA("m3","Zabezpieczanie sprzętu",[["Szyfrowanie dysku", "po kradzieży dane nieczytelne"], ["Wymazanie", "nie wystarczy usunąć pliki"], ["Aktualizacje firmware", "także BIOS i router"], ["RAID", "to nie kopia"]]);

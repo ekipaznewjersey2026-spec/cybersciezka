@@ -1,0 +1,2 @@
+SCIAGA("m6","Higiena cyfrowa",[["Hasło", "długie i unikalne"], ["Menedżer", "jedno hasło główne"], ["MFA", "najlepiej klucz lub passkey"], ["3-2-1", "3 kopie, 2 nośniki, 1 poza domem"], ["SIM", "ustaw PIN"], ["8080", "zgłaszanie SMS-ów"]]);
+SCIAGA("m6","Co robić po incydencie",[["Zmień hasło", "na koncie i wszędzie, gdzie było użyte"], ["Włącz MFA", "na poczcie i banku"], ["Odłącz urządzenie", "od sieci"], ["Zgłoś", "bank, policja, incydent.cert.pl"]]);

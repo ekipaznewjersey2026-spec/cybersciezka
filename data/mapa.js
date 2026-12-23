@@ -1,0 +1,60 @@
+// Mapa nauki. Lekcje w module oddzielone znakiem |
+window.MAPA=[
+["Fundamenty",[
+["Start w cyberbezpieczeństwie","Czym jest cyberbezpieczeństwo|Triada CIA|Zagrożenie, podatność i ryzyko|Kto atakuje i dlaczego|Role w branży"],
+["Prawo i etyka","Nieuprawniony dostęp w Kodeksie karnym|Zgoda i zakres testów|RODO w skrócie|Odpowiedzialne zgłaszanie błędów|Rola CERT Polska"],
+["Sprzęt","Procesor|Pamięć RAM|Dyski|Proces uruchamiania|Maszyny wirtualne"],
+["Systemy operacyjne","Jądro systemu|Procesy|System plików|Użytkownicy i uprawnienia|Aktualizacje"],
+["Liczby i dane","System binarny|System szesnastkowy|Kodowanie znaków|Base64|Metadane"],
+["Higiena cyfrowa","Hasła|Menedżer haseł|MFA|Kopie zapasowe|Ochrona telefonu"]],
+"Audyt bezpieczeństwa własnych kont i urządzeń"],
+["Sieci i systemy",[
+["Podstawy sieci","LAN i WAN|Model OSI|Model TCP/IP|Adresy MAC|Urządzenia sieciowe"],
+["Adresacja","IPv4|Maski i CIDR|Podsieci|NAT|IPv6"],
+["Protokoły","TCP i UDP|Porty|DNS|DHCP|ICMP"],
+["HTTP i poczta","Żądania i odpowiedzi|Kody statusu|Ciasteczka i sesje|HTTPS|SMTP, SPF, DKIM i DMARC"],
+["Wireshark","Przechwytywanie ruchu|Filtry|Śledzenie strumieni TCP|Analiza DNS|Podejrzany ruch"],
+["Linux","Terminal|Pliki i katalogi|Uprawnienia|Procesy i usługi|Sieć i logi"],
+["Windows","Konta i grupy|Uprawnienia NTFS|Rejestr|Usługi i zadania|Podgląd zdarzeń"],
+["Active Directory","Domena i kontroler|Użytkownicy i grupy|Zasady GPO|Kerberos i NTLM|Typowe błędy konfiguracji"]],
+"Domowe laboratorium z opisem sieci"],
+["Programowanie",[
+["Python, start","Zmienne i typy|Warunki|Pętle|Funkcje|Obsługa błędów"],
+["Python, dane","Listy i słowniki|Pliki|Wyrażenia regularne|JSON i CSV|Moduły"],
+["Python w bezpieczeństwie","Sprawdzanie siły hasła|Skróty plików|Parser logów|Zapytania HTTP|Sockety na localhost"],
+["Bash","Potoki|grep, awk i sed|Skrypty|Zmienne i pętle|Harmonogram cron"],
+["PowerShell","Cmdlety|Obiekty|Skrypty|Dzienniki zdarzeń|Polityka wykonywania"],
+["Git","Repozytorium|Commit|Gałęzie|GitHub|Wyciek sekretów"]],
+"Analizator logów na GitHubie"],
+["Web i kryptografia",[
+["Aplikacje webowe","Frontend i backend|API|Bazy danych i SQL|Narzędzia deweloperskie|Burp Suite"],
+["Wstrzyknięcia","OWASP Top 10|SQL injection|Command injection|Walidacja danych|Zapytania parametryzowane"],
+["Ataki w przeglądarce","XSS odbity|XSS zapisany|XSS oparty o DOM|CSRF|Content Security Policy"],
+["Dostęp i sesje","Uwierzytelnianie|Autoryzacja|IDOR|Bezpieczne sesje|OAuth i JWT"],
+["Kryptografia","Funkcje skrótu|Sól i przechowywanie haseł|Szyfrowanie symetryczne|Szyfrowanie asymetryczne|Podpis cyfrowy"],
+["TLS i zaufanie","Certyfikaty|Urzędy certyfikacji|Uzgadnianie TLS|Typowe błędy|MFA i klucze sprzętowe"]],
+"Raport z testu celowo podatnej aplikacji"],
+["Blue team",[
+["Praca w SOC","Role L1, L2 i L3|Obsługa alertu|Priorytety|Fałszywe alarmy|Dokumentacja"],
+["Logi i SIEM","Źródła logów|Normalizacja|Korelacja|Splunk: wyszukiwanie|Splunk: pulpity"],
+["Phishing","Socjotechnika|Nagłówki wiadomości|Linki i domeny|Załączniki|Zgłaszanie incydentu"],
+["Malware i ATT&CK","Rodzaje malware|Ransomware|Taktyki i techniki|Wskaźniki IoC|Analiza w piaskownicy"],
+["Reagowanie na incydenty","Przygotowanie|Wykrycie|Powstrzymanie|Usunięcie i odtworzenie|Wnioski"],
+["Informatyka śledcza","Zabezpieczanie dowodów|Obraz dysku|Analiza pamięci|Artefakty Windows|Oś czasu"]],
+"Pełne dochodzenie w sprawie symulowanego incydentu"],
+["Red team i kariera",[
+["Metodyka","Etapy testu penetracyjnego|Zakres i umowa|OSINT o organizacji testowej|Notatki|Własne laboratorium"],
+["Rozpoznanie i skanowanie","Rozpoznanie pasywne|Nmap|Wykrywanie usług|Enumeracja|Ocena podatności"],
+["Eskalacja uprawnień","Zasada działania|Błędy uprawnień w Linuksie|Błędy usług w Windows|Wykrywanie|Zabezpieczanie"],
+["Raportowanie","Struktura raportu|Ocena CVSS|Dowody|Rekomendacje|Streszczenie dla zarządu"],
+["CTF i praktyka","Rodzaje zadań|OverTheWire|picoCTF|TryHackMe i HTB|Pisanie writeupów"],
+["Kariera","Certyfikat Security+|CV|Portfolio|Pytania rekrutacyjne|Plan dalszej nauki"]],
+"Portfolio z raportami i skryptami"],
+["Na co dzień",[
+["Konta i hasła","Hasła i menedżery haseł|Weryfikacja dwuetapowa i klucze|Phishing w życiu codziennym|Wycieki danych|Kopie zapasowe"],
+["Urządzenia i sieć","Aktualizacje|Domowy router i Wi-Fi|Publiczne Wi-Fi i VPN|Telefon i aplikacje|Zakupy i oszustwa online"]],
+"Mój osobisty plan bezpieczeństwa"],
+["Chmura i DevSecOps",[
+["Chmura","Model współdzielonej odpowiedzialności|Tożsamości i dostęp w chmurze (IAM)|Magazyny danych i konfiguracja|Logowanie i monitoring w chmurze|Sieć i szyfrowanie w chmurze"],
+["DevSecOps","SDLC i podejście shift-left|Sekrety w kodzie i repozytorium|SAST, DAST i zależności|Bezpieczeństwo kontenerów|Łańcuch dostaw i SBOM"]],
+"Bezpieczna architektura i potok CI"]];

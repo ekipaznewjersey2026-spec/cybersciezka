@@ -1,0 +1,2 @@
+SCIAGA("m2","Prawo: przepisy",[["art. 267", "nieuprawniony dostęp i podsłuch"], ["art. 268a", "niszczenie i zmienianie danych"], ["art. 269a", "zakłócanie systemu"], ["art. 269b", "narzędzia i hasła"], ["art. 269c", "badanie w dobrej wierze"]]);
+SCIAGA("m2","Zanim coś przetestujesz",[["Właściciel", "czy zgodził się ktoś uprawniony"], ["Pismo", "czy zgodę da się wykazać"], ["Zakres", "co, kiedy, jakimi metodami"], ["Kontakt", "komu zgłosić problem"], ["Dane", "minimum, potem usunąć"]]);
