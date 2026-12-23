@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberŚcieżka</title>
+<meta name="claude:search" content="Polska strona do nauki cyberbezpieczeństwa od podstaw: drzewko umiejętności z odblokowywanymi lekcjami, quizy, fiszki i symulatory terminala, logów, phishingu oraz SQL injection. Ciemny neonowy wygląd, postęp zapisuje się automatycznie.">
+<script src="js/start.js"></script>
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="ikony/favicon.svg"><link rel="apple-touch-icon" href="ikony/ikona-192.png"><meta name="theme-color" content="#060914">
+<link rel="stylesheet" href="css/fonty.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><button id="menuBtn" class="icon" aria-label="Menu">☰</button><a class="logo logo-sm" href="#dzisiaj"><img src="ikony/logo.svg" alt="" width="28" height="28"><b>Cyber<span>Ścieżka</span></b></a><button id="themeBtn2" class="icon" aria-label="Zmień motyw">◐</button></header>
+<aside id="side">
+  <a class="logo" href="#dzisiaj" aria-label="CyberŚcieżka — strona główna"><img src="ikony/logo.svg" alt="" width="44" height="44"><span class="wm"><b>Cyber<span>Ścieżka</span></b><small>nauka cyberbezpieczeństwa</small></span></a>
+  <nav id="nav">
+    <a href="#dzisiaj">Dzisiaj</a><a href="#pokoje">Pokoje</a><a href="#sciezki">Ścieżki</a><a href="#role">Quizy</a><a href="#postepy">Postępy</a><a href="#encyklopedia">Encyklopedia</a><a href="#fiszki">Fiszki</a><a href="#linux-sciaga">Linux: ściąga</a><a href="#wyzwanie">Wyzwanie dnia</a><a href="#powtorki">Powtórki</a><a href="#zakladki">Zakładki</a><a href="#ranking" data-konto>Ranking</a><a href="#ustawienia">Ustawienia</a><a href="#konto" id="navKonto">Konto</a><a href="#admin" id="navAdmin" hidden>Admin</a>
+  </nav>
+  <div id="sideStats"></div>
+  <div id="saved" role="status"></div>
+  <button id="themeBtn" class="ghost">◐ Jasny / ciemny</button>
+  <p class="small"><button type="button" class="ghost" id="zglos">Zgłoś błąd w treści</button> <a href="#prywatnosc">Prywatność</a></p>
+</aside>
+<main id="view" tabindex="-1"><p>Wczytuję…</p></main>
+<div id="toast" role="status"></div>
+<script>window.LEKCJE={};window.TESTY={};window.SCIAGI=[];window.PROJEKTY={};window.POKOJE={};function POKOJ(r){POKOJE[r.id]=r}
+function LEKCJA(l){LEKCJE[l.id]=l}function TEST(m,q){TESTY[m]=q}function SCIAGA(m,t,r){SCIAGI.push([t,r,m])}function PROJEKT(n,p){PROJEKTY[n]=p}</script>
+<script src="data/mapa.js"></script>
+<script src="data/manifest.js"></script>
+<script src="js/zapis.js"></script>
+<script src="js/laboratorium.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nagrody.js"></script>
+<script src="js/pokoje.js"></script>
+<script src="data/sciezki.js"></script>
+<script src="data/meta2.js"></script>
+<script src="data/quiz-droga.js"></script>
+<script src="data/quizy-rol.js"></script>
+<script src="data/quizy-rol2.js"></script>
+<script src="js/quizy.js"></script>
+<script src="data/piaskownica.js"></script>
+<script src="js/skroty.js"></script>
+<script src="js/lekcje.js"></script>
+<script src="js/konto.js"></script>
+<script src="data/encyklopedia/kategorie.js"></script>
+<script src="data/encyklopedia/zrodla.js"></script>
+<script src="data/encyklopedia/g1.js"></script>
+<script src="data/encyklopedia/g2.js"></script>
+<script src="data/encyklopedia/g3.js"></script>
+<script src="data/encyklopedia/g4.js"></script>
+<script src="data/encyklopedia/g5.js"></script>
+<script src="data/encyklopedia/g6.js"></script>
+<script src="data/encyklopedia/g7.js"></script>
+<script src="data/encyklopedia/g8.js"></script>
+<script src="data/encyklopedia/g9.js"></script>
+<script src="data/encyklopedia/g10.js"></script>
+<script src="data/encyklopedia/g11.js"></script>
+<script src="data/encyklopedia/g12.js"></script>
+<script src="data/encyklopedia/g13.js"></script>
+<script src="data/encyklopedia/g14.js"></script>
+<script src="data/encyklopedia/g15.js"></script>
+<script src="data/encyklopedia/g16.js"></script>
+<script src="data/fiszki/linux.js"></script>
+<script src="js/encyklopedia.js"></script>
+<script src="js/encquiz.js"></script>
+<script src="js/fiszki.js"></script>
+<script src="js/sciaga.js"></script>
+<script src="js/uklad.js"></script>
+<script src="js/czat.js"></script>
+</body>
+</html>
