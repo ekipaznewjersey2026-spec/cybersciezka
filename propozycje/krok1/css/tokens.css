@@ -1,0 +1,127 @@
+/* CyberŚcieżka: tokeny wyglądu i typografia.
+   Ładować PO css/style.css. Czcionki (Inter, JetBrains Mono) są już w css/fonty.css. */
+
+:root:root{
+  color-scheme:dark;
+
+  /* powierzchnie i tekst: tryb ciemny (neutralny węgiel) */
+  --bg:#111113;
+  --bg-2:#18181b;
+  --bg-3:#202024;
+  --text:#f4f4f5;
+  --text-2:#a1a1aa;
+  --line:#27272a;
+  --line-strong:#3f3f46;
+
+  /* jeden akcent: pomarańcz inżynieryjny */
+  --accent:#f97316;
+  --on-accent:#111113;
+
+  /* stany */
+  --ok:#34d399;
+  --bad:#f87171;
+  --warn:#fbbf24;
+
+  /* typografia */
+  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --fs-micro:11px;
+  --fs-meta:12px;
+  --fs-ui:14px;
+  --fs-read:16px;
+  --fs-h3:1rem;
+  --fs-h2:1.25rem;
+  --fs-h1:clamp(1.75rem,3vw,2.25rem);
+  --tr-head:-0.025em;
+  --tr-micro:0.06em;
+
+  /* siatka 8 pt i zaokrąglenia */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --r:4px;
+  --r-lg:8px;
+  --sidebar:240px;
+  --speed:150ms;
+
+  /* stare nazwy zmiennych, z których korzysta reszta style.css */
+  --card:var(--bg-2);
+  --card2:var(--bg-3);
+  --mut:var(--text-2);
+  --green:var(--accent);
+  --cyan:var(--text);
+  --violet:var(--text-2);
+  --on:var(--on-accent);
+  --grad:var(--accent);
+  --glow:0 0 0;
+
+  /* czat i okna pomocy */
+  --acc:var(--accent);
+  --bd:var(--line);
+  --fg:var(--text);
+}
+
+:root:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#ffffff;
+  --bg-2:#f9f9fb;
+  --bg-3:#f4f4f5;
+  --text:#111111;
+  --text-2:#52525b;
+  --line:#e4e4e7;
+  --line-strong:#a1a1aa;
+  --accent:#ea580c;
+  --on-accent:#111111;
+  --ok:#047857;
+  --bad:#b42318;
+  --warn:#8a5a00;
+}
+
+/* Istniejące warianty z Ustawień, w neutralnych odcieniach */
+:root:root[data-theme="dark"][data-variant="black"]{--bg:#0a0a0b;--bg-2:#121214;--bg-3:#1a1a1d;--line:#232326}
+:root:root[data-theme="dark"][data-variant="gray"]{--bg:#1c1c1f;--bg-2:#232326;--bg-3:#2b2b2f;--line:#343438}
+:root:root[data-theme="light"][data-lv="miekki"]{--bg:#f7f8fa;--bg-2:#ffffff;--bg-3:#eef0f3}
+:root:root[data-theme="light"][data-lv="cieply"]{--bg:#faf8f4;--bg-2:#fffdfa;--bg-3:#f2eee6}
+
+/* ---------- typografia ---------- */
+html body{
+  font:400 var(--fs-read)/1.65 var(--font-ui);
+  font-variant-numeric:tabular-nums;
+  color:var(--text);
+  background:var(--bg);
+}
+:root:root[data-theme] body{background-image:none}
+
+html body h1,
+html body h2,
+html body h3{font-family:var(--font-ui);font-weight:600;letter-spacing:var(--tr-head);color:var(--text)}
+html body h1{font-size:var(--fs-h1);line-height:1.2;background:none;-webkit-text-fill-color:currentColor;margin:0 0 var(--s4)}
+html body h2{font-size:var(--fs-h2);line-height:1.3}
+html body h3{font-size:var(--fs-h3);line-height:1.4}
+
+.mikro,
+.kicker,
+.pill{font-family:var(--font-mono);font-size:var(--fs-micro);font-weight:400;letter-spacing:var(--tr-micro);text-transform:uppercase}
+
+code,kbd,pre,samp{font-family:var(--font-mono)}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* ---------- korekty starego stylu, bez których wraca neon ---------- */
+html body button,
+html body .btn{box-shadow:none;border-radius:var(--r);font-weight:600;transition:background-color var(--speed),border-color var(--speed),color var(--speed)}
+html body button:not(:disabled):hover,
+html body .btn:hover{transform:none}
+html body .card,
+html body .hero{box-shadow:none;border-radius:var(--r-lg)}
+html body .card{background:var(--bg-2);border-color:var(--line)}
+html body .hero{background:var(--bg-2);border-color:var(--line)}
+html .logo span,
+html .top .logo span{color:inherit}
+html body a.card.link:hover{transform:none;box-shadow:none;border-color:var(--line-strong)}
+html body .pill.p1{color:var(--text);border-color:var(--accent)}
+html body #toast{background:var(--text);color:var(--bg)}
+[style*="--lv"]{--lv:var(--text-2) !important}
+html body :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html #czatBtn{background:var(--bg);color:var(--text);border-color:var(--line-strong);border-radius:var(--r);box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){
+  :root:root{--speed:0ms}
+}
